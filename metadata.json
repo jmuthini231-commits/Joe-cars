@@ -1,0 +1,6 @@
+{
+  "name": "PrismEdit",
+  "description": "AI-powered editing studio for transforming photos, rewriting text, and analyzing images with smart edit recipes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

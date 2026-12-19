@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private authenticated user studio profile and default art style preferences. Clients must submit FieldValue.serverTimestamp() for timestamps.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string",
+          "description": "User display name (1 to 80 chars)"
+        },
+        "defaultStyleId": {
+          "type": "string",
+          "description": "Preferred classic art style ID"
+        },
+        "defaultStrength": {
+          "type": "string",
+          "enum": ["SUBTLE", "BALANCED", "BOLD"],
+          "description": "Preferred style transfer strength"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["displayName", "createdAt", "updatedAt"]
+    },
+    "Creation": {
+      "title": "Studio Creation",
+      "description": "Metadata and text content for a user's AI-edited creation synced across devices. Images remain in device storage; only metadata and text live in Firestore. Clients must submit FieldValue.serverTimestamp() for timestamps.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["style_transfer", "ai_edit", "image_gen", "text_edit"],
+          "description": "Creation tool type"
+        },
+        "title": {
+          "type": "string",
+          "description": "Short display title (1 to 100 chars)"
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User prompt or edit direction (0 to 2000 chars)"
+        },
+        "styleName": {
+          "type": "string",
+          "description": "Optional classic art style or aspect ratio label (max 60 chars)"
+        },
+        "textContent": {
+          "type": "string",
+          "description": "Optional edited copy for text studio records (max 20000 chars)"
+        },
+        "localFileName": {
+          "type": "string",
+          "description": "Optional device-local cached JPEG filename for image previews (max 120 chars)"
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the creation is starred as a favorite"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Immutable creation timestamp (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": ["type", "title", "prompt", "favorite", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user's private PrismEdit profile and default style preferences"
+    },
+    "/users/{userId}/creations/{creationId}": {
+      "schema": { "$ref": "#/entities/Creation" },
+      "description": "User-scoped history of AI style transfers, photo edits, generated artwork metadata, and text edits"
+    }
+  }
+}

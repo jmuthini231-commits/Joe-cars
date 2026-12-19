@@ -1,0 +1,100 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidTimestamp(ts) {
+      return ts is timestamp && ts <= request.time;
+    }
+
+    // Validation blueprint: UserProfile
+    function isValidUserProfile(data) {
+      return data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
+             (!('defaultStyleId' in data) || (data.defaultStyleId is string && data.defaultStyleId.size() <= 60)) &&
+             (!('defaultStrength' in data) || (data.defaultStrength in ['SUBTLE', 'BALANCED', 'BOLD'])) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // Validation blueprint: Creation
+    function isValidCreation(data) {
+      return data.type in ['style_transfer', 'ai_edit', 'image_gen', 'text_edit'] &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.prompt is string && data.prompt.size() <= 2000 &&
+             data.favorite is bool &&
+             (!('styleName' in data) || (data.styleName is string && data.styleName.size() <= 60)) &&
+             (!('textContent' in data) || (data.textContent is string && data.textContent.size() <= 20000)) &&
+             (!('localFileName' in data) || (data.localFileName is string && data.localFileName.size() <= 120)) &&
+             isValidTimestamp(data.createdAt) &&
+             isValidTimestamp(data.updatedAt);
+    }
+
+    // Private user profile & studio preferences
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll(['displayName', 'createdAt', 'updatedAt']) &&
+                       incoming().keys().hasOnly(['displayName', 'defaultStyleId', 'defaultStrength', 'createdAt', 'updatedAt']) &&
+                       isValidUserProfile(incoming());
+
+      allow update: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming()) &&
+                       incoming().createdAt == existing().createdAt &&
+                       incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'defaultStyleId', 'defaultStrength', 'updatedAt']);
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // User-scoped AI creation history subcollection
+      match /creations/{creationId} {
+        allow get: if isValidId(userId) && isValidId(creationId) && isOwner(userId);
+        allow list: if isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+                         isValidId(creationId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll(['type', 'title', 'prompt', 'favorite', 'createdAt', 'updatedAt']) &&
+                         incoming().keys().hasOnly(['type', 'title', 'prompt', 'styleName', 'textContent', 'localFileName', 'favorite', 'createdAt', 'updatedAt']) &&
+                         isValidCreation(incoming());
+
+        allow update: if isValidId(userId) &&
+                         isValidId(creationId) &&
+                         isOwner(userId) &&
+                         isValidCreation(incoming()) &&
+                         incoming().type == existing().type &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['title', 'favorite', 'localFileName', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(creationId) && isOwner(userId);
+      }
+    }
+  }
+}

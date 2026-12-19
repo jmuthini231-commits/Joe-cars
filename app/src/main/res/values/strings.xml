@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">PrismEdit</string>
+    <string name="tagline_studio">Precision AI Editing Studio</string>
+
+    <!-- Navigation -->
+    <string name="nav_studio">Studio</string>
+    <string name="nav_image">Image</string>
+    <string name="nav_text">Text</string>
+    <string name="nav_vision">Vision</string>
+    <string name="nav_game">Play</string>
+    <string name="cd_open_history">Open edit history</string>
+    <string name="cd_back">Navigate back</string>
+
+    <!-- Studio Home -->
+    <string name="hero_badge">CREATIVE AI SUITE</string>
+    <string name="hero_title">Transform every frame &amp; phrase.</string>
+    <string name="hero_subtitle">Classic art style transfer, intelligent photo retouching, streaming copy edits, and vision recipes.</string>
+    <string name="hero_cta">Try Style Transfer</string>
+    <string name="section_tools">Editing Tools</string>
+    <string name="section_classic_styles">Classic Art Styles</string>
+    <string name="section_recent">Recent Creations</string>
+    <string name="empty_recent_title">Your studio canvas awaits</string>
+    <string name="empty_recent_body">Run a style transfer, photo edit, or text polish and your creations will appear here.</string>
+
+    <!-- Tool Cards -->
+    <string name="tool_style_transfer">Style Transfer</string>
+    <string name="tool_style_transfer_desc">Reimagine photos in classic painting &amp; print styles</string>
+    <string name="tool_ai_edit">Magic Photo Edit</string>
+    <string name="tool_ai_edit_desc">Restyle light, mood, or scenery with plain words</string>
+    <string name="tool_generate">Image Forge</string>
+    <string name="tool_generate_desc">Synthesize studio-grade artwork from text</string>
+    <string name="tool_text">Text Studio</string>
+    <string name="tool_text_desc">Polish, shift tone, translate, or tighten copy</string>
+    <string name="tool_vision">Vision Lab</string>
+    <string name="tool_vision_desc">Extract palettes, critiques &amp; one-tap edit recipes</string>
+    <string name="tool_car_game">Prism Drift</string>
+    <string name="tool_car_game_desc">Open-world city map with radar GPS, drift physics &amp; highway rush</string>
+
+    <!-- Image Studio -->
+    <string name="mode_style">Style Transfer</string>
+    <string name="mode_edit">AI Edit</string>
+    <string name="mode_generate">Generate</string>
+    <string name="btn_pick_photo">Upload Photo</string>
+    <string name="btn_use_sample">Use Sample</string>
+    <string name="btn_clear_photo">Clear</string>
+    <string name="btn_apply_style">Apply Art Style</string>
+    <string name="btn_run_edit">Apply AI Edit</string>
+    <string name="btn_generate_image">Generate Image</string>
+    <string name="btn_save_gallery">Save</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_use_as_input">Edit Again</string>
+    <string name="btn_retry">Retry</string>
+    <string name="label_style_strength">Style Strength</string>
+    <string name="label_select_style">Select Classic Art Style</string>
+    <string name="label_custom_note">Optional Direction</string>
+    <string name="hint_custom_note">e.g. warmer amber sky, bold brushwork, soft contrast</string>
+    <string name="hint_edit_instruction">Describe how to transform this photo…</string>
+    <string name="hint_generate_prompt">Describe the artwork, lighting, and composition…</string>
+    <string name="label_aspect_ratio">Aspect Ratio</string>
+    <string name="status_synthesizing_image">Rendering with AI (typically 30–60s)…</string>
+    <string name="toggle_compare">Compare</string>
+    <string name="toggle_result">Result</string>
+    <string name="label_before">BEFORE</string>
+    <string name="label_after">AFTER</string>
+    <string name="toast_saved_gallery">Saved to your photo gallery</string>
+    <string name="toast_save_failed">Could not save image</string>
+    <string name="toast_copied">Copied to clipboard</string>
+
+    <!-- Text Studio -->
+    <string name="hint_text_input">Paste or write text to edit, rewrite, or translate…</string>
+    <string name="label_text_tools">Quick Actions</string>
+    <string name="label_tone">Tone</string>
+    <string name="label_language">Translate To</string>
+    <string name="label_custom_text_instruction">Custom Instruction</string>
+    <string name="hint_custom_text_instruction">e.g. Turn into a 3-bullet pitch with an inviting close</string>
+    <string name="btn_run_text_edit">Edit Text</string>
+    <string name="btn_copy">Copy</string>
+    <string name="btn_replace_input">Use as Draft</string>
+    <string name="btn_paste">Paste</string>
+    <string name="status_editing_text">Editing copy…</string>
+    <string name="label_output_header">Edited Result</string>
+
+    <!-- Vision Lab -->
+    <string name="btn_analyze_photo">Analyze Photo</string>
+    <string name="status_analyzing_photo">Analyzing lighting, palette &amp; composition…</string>
+    <string name="vision_empty_prompt">Pick any photo or load the sample lighthouse to inspect its color palette, composition, and tailored AI edit recipes.</string>
+    <string name="label_subject_mood">Subject &amp; Mood</string>
+    <string name="label_lighting_composition">Lighting &amp; Composition</string>
+    <string name="label_color_palette">Color Palette</string>
+    <string name="label_recommended_style">Recommended Art Style</string>
+    <string name="label_edit_recipes">One-Tap Edit Recipes</string>
+    <string name="label_caption">Caption &amp; Alt Text</string>
+    <string name="btn_try_style">Open in Style Transfer</string>
+    <string name="btn_run_recipe">Run Edit</string>
+
+    <!-- History Sheet -->
+    <string name="title_history">Creation History</string>
+    <string name="btn_clear_all">Clear All</string>
+    <string name="cd_delete_item">Delete creation</string>
+    <string name="filter_all">All</string>
+    <string name="filter_images">Images</string>
+    <string name="filter_text">Text</string>
+</resources>
